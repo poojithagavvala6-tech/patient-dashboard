@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+
+        <div class="logo">
+            <div class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <strong>Tech.Care</strong>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#">Overview</a>
+            <a href="#" class="active">Patients</a>
+            <a href="#">Schedule</a>
+            <a href="#">Message</a>
+            <a href="#">Transactions</a>
+        </nav>
+
+        <div class="doctor">
+            <div class="doctor-avatar">DR</div>
+
+            <div class="doctor-info">
+                <strong>Dr. Joseph</strong>
+                <span>General Practitioner</span>
+            </div>
+
+            <button class="more-btn">⋮</button>
+        </div>
+
+    </header>
+
+
+    <!-- PAGE -->
+    <main class="page">
+
+        <!-- LEFT PATIENT SIDEBAR -->
+        <aside class="patients-panel">
+
+            <div class="panel-title">
+                <h2>Patients</h2>
+                <button class="search-btn">⌕</button>
+            </div>
+
+            <div class="patient-list">
+
+                <div class="patient-item">
+                    <div class="avatar female">LC</div>
+                    <div>
+                        <strong>Emily Williams</strong>
+                        <span>Female, 18</span>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+
+                <div class="patient-item">
+                    <div class="avatar male">RG</div>
+                    <div>
+                        <strong>Ryan Garcia</strong>
+                        <span>Male, 45</span>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+
+                <div class="patient-item selected">
+                    <div class="avatar female">JT</div>
+                    <div>
+                        <strong>Jessica Taylor</strong>
+                        <span>Female, 28</span>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+
+                <div class="patient-item">
+                    <div class="avatar female">AA</div>
+                    <div>
+                        <strong>Ashley Anderson</strong>
+                        <span>Female, 39</span>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+
+                <div class="patient-item">
+                    <div class="avatar male">BK</div>
+                    <div>
+                        <strong>Brandon Kelly</strong>
+                        <span>Male, 30</span>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+        <section class="dashboard">
+
+            <h1>Patient Profile</h1>
+
+            <!-- PROFILE -->
+            <section class="profile-card">
+
+                <div class="profile-header">
+
+                    <div class="large-avatar" id="profileAvatar">
+                        JT
+                    </div>
+
+                    <div class="profile-name">
+                        <h2 id="patientName">Jessica Taylor</h2>
+                        <p id="patientGenderAge">Female, 28 years</p>
+                    </div>
+
+                    <button class="info-btn">More Information</button>
+
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="detail">
+                        <span>Date Of Birth</span>
+                        <strong id="dob">Loading...</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Gender</span>
+                        <strong id="gender">Loading...</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Contact Info</span>
+                        <strong id="phone">Loading...</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Emergency Contacts</span>
+                        <strong id="emergency">Loading...</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Insurance Provider</span>
+                        <strong id="insurance">Loading...</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BLOOD PRESSURE -->
+            <section class="card blood-pressure">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Blood Pressure</h2>
+                        <span>Last 6 months</span>
+                    </div>
+
+                    <select id="period">
+                        <option>Last 6 months</option>
+                        <option>Last year</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="bloodPressureChart"></canvas>
+                </div>
+
+                <div class="bp-values">
+
+                    <div class="bp-value systolic">
+                        <div class="value-title">
+                            <span class="dot"></span>
+                            <strong>Systolic</strong>
+                        </div>
+
+                        <strong id="systolicValue">--</strong>
+                        <span id="systolicStatus">--</span>
+                    </div>
+
+                    <div class="bp-value diastolic">
+                        <div class="value-title">
+                            <span class="dot"></span>
+                            <strong>Diastolic</strong>
+                        </div>
+
+                        <strong id="diastolicValue">--</strong>
+                        <span id="diastolicStatus">--</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- VITALS -->
+            <section class="vitals-grid">
+
+                <div class="vital-card respiratory">
+                    <div class="vital-icon">♨</div>
+                    <span>Respiratory Rate</span>
+                    <strong id="respiratory">--</strong>
+                    <small>bpm</small>
+                    <p id="respiratoryStatus">Normal</p>
+                </div>
+
+                <div class="vital-card temperature">
+                    <div class="vital-icon">🌡</div>
+                    <span>Temperature</span>
+                    <strong id="temperature">--</strong>
+                    <small>°F</small>
+                    <p id="temperatureStatus">Normal</p>
+                </div>
+
+                <div class="vital-card heart">
+                    <div class="vital-icon">♥</div>
+                    <span>Heart Rate</span>
+                    <strong id="heartRate">--</strong>
+                    <small>bpm</small>
+                    <p id="heartStatus">Normal</p>
+                </div>
+
+            </section>
+
+
+            <!-- DIAGNOSIS -->
+            <section class="card">
+
+                <h2>Diagnosis History</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Problem/Diagnosis</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="diagnosisTable">
+
+                            <tr>
+                                <td>Loading...</td>
+                                <td>Loading...</td>
+                                <td>Loading...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- RIGHT INFORMATION -->
+        <aside class="right-panel">
+
+            <section class="card patient-summary">
+
+                <div class="summary-photo">
+                    JT
+                </div>
+
+                <h2>Jessica Taylor</h2>
+
+                <p>Female, 28 years</p>
+
+                <div class="summary-row">
+                    <span>Date of Birth</span>
+                    <strong id="summaryDob">--</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Phone</span>
+                    <strong id="summaryPhone">--</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Emergency Contact</span>
+                    <strong id="summaryEmergency">--</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Insurance</span>
+                    <strong id="summaryInsurance">--</strong>
+                </div>
+
+                <button class="show-info">Show All Information</button>
+
+            </section>
+
+
+            <section class="card lab-card">
+
+                <div class="card-heading">
+                    <h2>Lab Results</h2>
+                    <button>⌄</button>
+                </div>
+
+                <div id="labResults">
+
+                    <div class="lab-row">
+                        <span>Blood Tests</span>
+                        <span>↓</span>
+                    </div>
+
+                    <div class="lab-row">
+                        <span>CT Scans</span>
+                        <span>↓</span>
+                    </div>
+
+                    <div class="lab-row">
+                        <span>Radiology Reports</span>
+                        <span>↓</span>
+                    </div>
+
+                    <div class="lab-row">
+                        <span>X-Rays</span>
+                        <span>↓</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+</div>
+
+
+<div id="loading" class="loading">
+    <div class="loader"></div>
+    <p>Loading Jessica Taylor's data...</p>
+</div>
+
+
+<div id="errorMessage" class="error-message"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
